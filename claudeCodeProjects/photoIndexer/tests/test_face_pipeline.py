@@ -82,3 +82,14 @@ def test_assign_to_cluster_does_not_duplicate_source_file():
     cluster = face_pipeline.assign_to_cluster([0.99, 0.01, 0.0], "a.jpg", clusters)
 
     assert cluster["source_files"] == ["a.jpg"]
+
+
+def test_assign_to_cluster_picks_closest_among_multiple_clusters():
+    clusters = []
+    face_pipeline.assign_to_cluster([1.0, 0.0, 0.0], "a.jpg", clusters)
+    face_pipeline.assign_to_cluster([0.0, 1.0, 0.0], "b.jpg", clusters)
+
+    cluster = face_pipeline.assign_to_cluster([0.05, 0.95, 0.0], "c.jpg", clusters)
+
+    assert len(clusters) == 2
+    assert cluster["source_files"] == ["b.jpg", "c.jpg"]

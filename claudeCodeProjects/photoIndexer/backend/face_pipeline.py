@@ -33,6 +33,8 @@ def match_to_gallery(embedding, gallery):
 
 
 def _centroid(embeddings):
+    if not embeddings:
+        raise ValueError("Cannot compute centroid of empty embeddings list")
     length = len(embeddings[0])
     sums = [0.0] * length
     for emb in embeddings:
