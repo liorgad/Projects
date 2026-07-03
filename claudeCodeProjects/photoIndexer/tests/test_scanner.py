@@ -120,3 +120,48 @@ def test_extract_photo_metadata_falls_back_to_file_ctime_when_no_exif_date(tmp_p
     result = scanner.extract_photo_metadata(str(path))
 
     assert result["created_at"] is not None
+
+
+import json as json_module
+
+
+class _FakeCompletedProcess:
+    def __init__(self, stdout):
+        self.stdout = stdout
+
+
+def test_extract_video_metadata_parses_duration_resolution_and_date(tmp_path, monkeypatch):
+    path = tmp_path / "clip.mp4"
+    path.write_bytes(b"fake")
+
+    ffprobe_output = {
+        "format": {"duration": "12.5", "tags": {"creation_time": "2020-01-05T10:00:00.000000Z"}},
+        "streams": [{"codec_type": "video", "width": 1920, "height": 1080}],
+    }
+
+    def fake_run(cmd, capture_output, text, timeout):
+        return _FakeCompletedProcess(stdout=json_module.dumps(ffprobe_output))
+
+    monkeypatch.setattr(scanner.subprocess, "run", fake_run)
+
+    result = scanner.extract_video_metadata(str(path))
+
+    assert result["duration"] == 12.5
+    assert result["resolution"] == "1920x1080"
+    assert result["created_at"] == "2020-01-05T10:00:00+00:00"
+
+
+def test_extract_video_metadata_falls_back_when_ffprobe_fails(tmp_path, monkeypatch):
+    path = tmp_path / "clip.mp4"
+    path.write_bytes(b"fake")
+
+    def fake_run(cmd, capture_output, text, timeout):
+        raise FileNotFoundError("ffprobe not found")
+
+    monkeypatch.setattr(scanner.subprocess, "run", fake_run)
+
+    result = scanner.extract_video_metadata(str(path))
+
+    assert result["duration"] is None
+    assert result["resolution"] is None
+    assert result["created_at"] is not None

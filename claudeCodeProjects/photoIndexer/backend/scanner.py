@@ -1,5 +1,7 @@
+import json
 import os
-from datetime import datetime
+import subprocess
+from datetime import datetime, timezone
 
 import piexif
 
@@ -95,3 +97,42 @@ def _parse_gps_ifd(gps_ifd):
         lon_deg = -lon_deg
 
     return {"lat": round(lat_deg, 6), "lon": round(lon_deg, 6)}
+
+
+def extract_video_metadata(abs_path):
+    result = {"created_at": None, "duration": None, "resolution": None}
+
+    cmd = [
+        "ffprobe", "-v", "quiet", "-print_format", "json",
+        "-show_format", "-show_streams", abs_path,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        data = json.loads(proc.stdout)
+    except (subprocess.TimeoutExpired, FileNotFoundError, json.JSONDecodeError):
+        data = {}
+
+    fmt = data.get("format", {})
+    duration = fmt.get("duration")
+    if duration:
+        result["duration"] = float(duration)
+
+    raw_date = fmt.get("tags", {}).get("creation_time")
+    if raw_date:
+        try:
+            parsed = datetime.strptime(raw_date, "%Y-%m-%dT%H:%M:%S.%fZ")
+            result["created_at"] = parsed.replace(tzinfo=timezone.utc).isoformat()
+        except ValueError:
+            pass
+
+    for stream in data.get("streams", []):
+        if stream.get("codec_type") == "video":
+            width, height = stream.get("width"), stream.get("height")
+            if width and height:
+                result["resolution"] = f"{width}x{height}"
+            break
+
+    if result["created_at"] is None:
+        result["created_at"] = datetime.fromtimestamp(os.path.getctime(abs_path)).isoformat()
+
+    return result
