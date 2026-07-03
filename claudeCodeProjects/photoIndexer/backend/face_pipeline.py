@@ -68,3 +68,36 @@ def assign_to_cluster(embedding, source_file, clusters):
     }
     clusters.append(new_cluster)
     return new_cluster
+
+
+def detect_faces(abs_path):
+    from deepface import DeepFace
+
+    try:
+        faces = DeepFace.represent(
+            img_path=abs_path,
+            model_name="Facenet512",
+            detector_backend="opencv",
+            enforce_detection=False,
+        )
+    except Exception:
+        return []
+
+    results = []
+    for face in faces:
+        # DeepFace returns one all-zero placeholder result (face_confidence == 0)
+        # instead of raising when enforce_detection=False and no face is found.
+        if face.get("face_confidence", 1.0) == 0:
+            continue
+        results.append({"embedding": face["embedding"], "facial_area": face["facial_area"]})
+    return results
+
+
+def save_face_crop(abs_path, facial_area, output_path):
+    from PIL import Image
+
+    with Image.open(abs_path) as img:
+        x, y, w, h = facial_area["x"], facial_area["y"], facial_area["w"], facial_area["h"]
+        crop = img.crop((x, y, x + w, y + h))
+        os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+        crop.convert("RGB").save(output_path, "JPEG")

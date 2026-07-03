@@ -93,3 +93,73 @@ def test_assign_to_cluster_picks_closest_among_multiple_clusters():
 
     assert len(clusters) == 2
     assert cluster["source_files"] == ["b.jpg", "c.jpg"]
+
+
+import sys
+import types
+
+from PIL import Image
+
+
+def test_detect_faces_returns_embeddings_and_facial_areas(monkeypatch):
+    fake_deepface_module = types.ModuleType("deepface")
+
+    class FakeDeepFace:
+        @staticmethod
+        def represent(img_path, model_name, detector_backend, enforce_detection):
+            return [
+                {"embedding": [0.1, 0.2], "facial_area": {"x": 1, "y": 2, "w": 3, "h": 4}, "face_confidence": 0.9},
+            ]
+
+    fake_deepface_module.DeepFace = FakeDeepFace
+    monkeypatch.setitem(sys.modules, "deepface", fake_deepface_module)
+
+    result = face_pipeline.detect_faces("dummy/path.jpg")
+
+    assert result == [{"embedding": [0.1, 0.2], "facial_area": {"x": 1, "y": 2, "w": 3, "h": 4}}]
+
+
+def test_detect_faces_filters_out_zero_confidence_placeholder(monkeypatch):
+    fake_deepface_module = types.ModuleType("deepface")
+
+    class FakeDeepFace:
+        @staticmethod
+        def represent(img_path, model_name, detector_backend, enforce_detection):
+            return [
+                {"embedding": [0.0, 0.0], "facial_area": {"x": 0, "y": 0, "w": 0, "h": 0}, "face_confidence": 0},
+            ]
+
+    fake_deepface_module.DeepFace = FakeDeepFace
+    monkeypatch.setitem(sys.modules, "deepface", fake_deepface_module)
+
+    result = face_pipeline.detect_faces("dummy/path.jpg")
+
+    assert result == []
+
+
+def test_detect_faces_returns_empty_list_on_error(monkeypatch):
+    fake_deepface_module = types.ModuleType("deepface")
+
+    class FakeDeepFace:
+        @staticmethod
+        def represent(img_path, model_name, detector_backend, enforce_detection):
+            raise ValueError("no face found")
+
+    fake_deepface_module.DeepFace = FakeDeepFace
+    monkeypatch.setitem(sys.modules, "deepface", fake_deepface_module)
+
+    result = face_pipeline.detect_faces("dummy/path.jpg")
+
+    assert result == []
+
+
+def test_save_face_crop_writes_cropped_image(tmp_path):
+    source_path = tmp_path / "source.jpg"
+    Image.new("RGB", (100, 100), color="blue").save(source_path)
+    output_path = tmp_path / "crops" / "face.jpg"
+
+    face_pipeline.save_face_crop(str(source_path), {"x": 10, "y": 10, "w": 20, "h": 20}, str(output_path))
+
+    assert output_path.exists()
+    with Image.open(output_path) as cropped:
+        assert cropped.size == (20, 20)
