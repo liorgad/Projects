@@ -30,3 +30,39 @@ def match_to_gallery(embedding, gallery):
     if best_distance is not None and best_distance < MATCH_THRESHOLD:
         return best_name
     return None
+
+
+def _centroid(embeddings):
+    length = len(embeddings[0])
+    sums = [0.0] * length
+    for emb in embeddings:
+        for i, value in enumerate(emb):
+            sums[i] += value
+    return [s / len(embeddings) for s in sums]
+
+
+def assign_to_cluster(embedding, source_file, clusters):
+    best_cluster = None
+    best_distance = None
+
+    for cluster in clusters:
+        centroid = _centroid(cluster["embeddings"])
+        distance = cosine_distance(embedding, centroid)
+        if best_distance is None or distance < best_distance:
+            best_distance = distance
+            best_cluster = cluster
+
+    if best_cluster is not None and best_distance < CLUSTER_THRESHOLD:
+        best_cluster["embeddings"].append(embedding)
+        if source_file not in best_cluster["source_files"]:
+            best_cluster["source_files"].append(source_file)
+        return best_cluster
+
+    new_cluster = {
+        "cluster_id": uuid.uuid4().hex[:8],
+        "crop_paths": [],
+        "source_files": [source_file],
+        "embeddings": [embedding],
+    }
+    clusters.append(new_cluster)
+    return new_cluster
