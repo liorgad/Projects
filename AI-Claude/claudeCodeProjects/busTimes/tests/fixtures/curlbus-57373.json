@@ -1,0 +1,134 @@
+{
+ "errors": null,
+ "timestamp": "2026-11-02T20:40:22+02:00",
+ "visits": {
+  "57373": [
+   {
+    "producer": "SIRI",
+    "timestamp": "2026-11-02 20:40:06+02:00",
+    "stop_code": "57373",
+    "line_id": "26638",
+    "route_id": "26638",
+    "direction_id": "2",
+    "line_name": "2",
+    "operator_id": "7",
+    "destination_id": "53937",
+    "vehicle_ref": "8126784",
+    "eta": "2026-11-02 20:43:00+02:00",
+    "trip_id": "43238781_021126",
+    "status": null,
+    "departed": "2026-11-02 20:30:00+02:00",
+    "location": {
+     "lat": "32.86227",
+     "lon": "35.316066"
+    },
+    "static_info": {
+     "route": {
+      "destination": {
+       "code": "53937",
+       "name": {
+        "AR": "سخنين البلدية",
+        "EN": "Sakhnin Town Hall",
+        "HE": "סחנין עיריה"
+       },
+       "address": {
+        "street": "",
+        "city": "Skhnin",
+        "platform": "",
+        "floor": "",
+        "city_multilingual": {
+         "HE": "סח'נין",
+         "EN": "Skhnin"
+        }
+       },
+       "location": {
+        "lat": 32.860591,
+        "lon": 35.303952
+       }
+      },
+      "agency": {
+       "name": {
+        "HE": "נסיעות ותיירות",
+        "EN": "Nazareth Transport & Tourism"
+       },
+       "url": "http://www.ntt-buses.com"
+      },
+      "headsign": null
+     }
+    }
+   },
+   {
+    "producer": "SIRI",
+    "timestamp": "2026-11-02 09:30:28+02:00",
+    "stop_code": "57373",
+    "line_id": "26638",
+    "route_id": "26638",
+    "direction_id": "2",
+    "line_name": "2",
+    "operator_id": "7",
+    "destination_id": "53937",
+    "vehicle_ref": "8126884",
+    "eta": "2026-11-02 21:08:00+02:00",
+    "trip_id": "43238782_021126",
+    "status": null,
+    "departed": "2026-11-02 21:00:00+02:00",
+    "location": null,
+    "static_info": {
+     "route": {
+      "destination": {
+       "code": "53937",
+       "name": {
+        "AR": "سخنين البلدية",
+        "EN": "Sakhnin Town Hall",
+        "HE": "סחנין עיריה"
+       },
+       "address": {
+        "street": "",
+        "city": "Skhnin",
+        "platform": "",
+        "floor": "",
+        "city_multilingual": {
+         "HE": "סח'נין",
+         "EN": "Skhnin"
+        }
+       },
+       "location": {
+        "lat": 32.860591,
+        "lon": 35.303952
+       }
+      },
+      "agency": {
+       "name": {
+        "HE": "נסיעות ותיירות",
+        "EN": "Nazareth Transport & Tourism"
+       },
+       "url": "http://www.ntt-buses.com"
+      },
+      "headsign": null
+     }
+    }
+   }
+  ]
+ },
+ "stop_info": {
+  "name": {
+   "AR": "مدرسة الأماني الثانوية",
+   "EN": "al-Amani High School",
+   "HE": "בי\"ס תיכון אל-אמאני"
+  },
+  "address": {
+   "street": "גמאל עבד אלנאסר",
+   "city": "Skhnin",
+   "platform": "",
+   "floor": "",
+   "city_multilingual": {
+    "HE": "סח'נין",
+    "EN": "Skhnin"
+   }
+  },
+  "location": {
+   "lat": 32.864746,
+   "lon": 35.315498
+  }
+ }
+}

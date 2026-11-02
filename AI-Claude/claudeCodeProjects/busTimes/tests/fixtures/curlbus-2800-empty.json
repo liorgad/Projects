@@ -1,0 +1,21 @@
+{
+ "errors": null,
+ "timestamp": "2026-11-02T20:31:57+02:00",
+ "visits": {
+  "2800": []
+ },
+ "stop_info": {
+  "name": {
+   "HE": "הרוזמרין",
+   "EN": "HaRozmarin"
+  },
+  "address": {
+   "street": "x",
+   "city": "Jerusalem"
+  },
+  "location": {
+   "lat": 31.733509,
+   "lon": 35.19457
+  }
+ }
+}
