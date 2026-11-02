@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>מתי מגיע האוטובוס</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="מפה"></div>
+
+  <header class="topbar">
+    <div class="search">
+      <input id="q" type="search" inputmode="search" placeholder="מספר קו, מספר תחנה או שם תחנה" autocomplete="off" enterkeyhint="search">
+      <button id="locate" class="icon-btn" type="button" aria-label="המיקום שלי">⌖</button>
+    </div>
+    <div id="results" class="results" hidden></div>
+    <div id="saved" class="saved" aria-label="תחנות שמורות"></div>
+    <div id="hint" class="hint" hidden></div>
+  </header>
+
+  <section id="sheet" class="sheet" hidden aria-live="polite">
+    <div class="sheet-head">
+      <div class="sheet-title">
+        <strong id="stop-name"></strong>
+        <span id="stop-code" class="muted"></span>
+      </div>
+      <button id="save-btn" class="chip-btn" type="button">☆ שמור</button>
+      <button id="close-btn" class="icon-btn" type="button" aria-label="סגור">✕</button>
+    </div>
+    <form id="save-form" class="save-form" hidden>
+      <label>שם
+        <input id="save-name" type="text" maxlength="40" placeholder="למשל: נועה – בית ספר" required>
+      </label>
+      <div class="muted">הקווים של הילד (לחיצה לבחירה)</div>
+      <div id="save-lines" class="line-chips"></div>
+      <div class="form-actions">
+        <button class="primary" type="submit">שמור</button>
+        <button id="save-cancel" type="button">ביטול</button>
+        <button id="save-delete" type="button" class="danger" hidden>מחק</button>
+      </div>
+    </form>
+    <div id="notice" class="notice" hidden></div>
+    <div id="board" class="board"></div>
+    <div id="updated" class="muted small"></div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
