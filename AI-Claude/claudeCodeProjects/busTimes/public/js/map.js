@@ -1,4 +1,5 @@
 import { stopsInBounds } from './api.js';
+import { escapeHtml } from './dom.js';
 
 const L = window.L;
 const MIN_STOP_ZOOM = 15;
@@ -17,10 +18,13 @@ export function createMap(el, { onStopClick, onHint }) {
   let selected = null;
   let stopsRequest = 0;
 
+  // bindTooltip treats a string as HTML; a text node is always safe.
+  const tip = (text) => Object.assign(document.createElement('span'), { textContent: text });
+
   const stopMarker = (s, style) =>
     L.circleMarker([s.lat, s.lon], { radius: 7, weight: 2, color: '#0b6bcb', fillColor: '#fff', fillOpacity: 1, ...style })
       .on('click', () => onStopClick(String(s.code)))
-      .bindTooltip(s.name, { direction: 'top' });
+      .bindTooltip(tip(s.name), { direction: 'top' });
 
   async function refreshStops() {
     if (map.getZoom() < MIN_STOP_ZOOM) {
@@ -65,7 +69,7 @@ export function createMap(el, { onStopClick, onHint }) {
       for (const v of vehicles) {
         const cls = `bus-icon${stale ? ' stale' : ''}${v.vehicleRef === pickedRef ? ' picked' : ''}`;
         L.marker([v.lat, v.lon], {
-          icon: L.divIcon({ className: '', html: `<div class="${cls}">${v.line ?? '🚌'}</div>`, iconSize: [30, 30] }),
+          icon: L.divIcon({ className: '', html: `<div class="${cls}">${escapeHtml(v.line ?? '🚌')}</div>`, iconSize: [30, 30] }),
           keyboard: false,
         }).addTo(busesLayer);
       }
@@ -78,7 +82,7 @@ export function createMap(el, { onStopClick, onHint }) {
       L.polyline(pts, { color: '#0b6bcb', weight: 4, opacity: 0.7 }).addTo(routeLayer);
       for (const s of stops) {
         L.circleMarker([s.lat, s.lon], { radius: 6, weight: 2, color: '#0b6bcb', fillColor: '#fff', fillOpacity: 1 })
-          .bindTooltip(`${s.seq}. ${s.name}`, { direction: 'top' })
+          .bindTooltip(tip(`${s.seq}. ${s.name}`), { direction: 'top' })
           .on('click', () => onPick(String(s.code)))
           .addTo(routeLayer);
       }
