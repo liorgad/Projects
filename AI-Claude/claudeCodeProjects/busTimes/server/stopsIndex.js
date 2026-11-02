@@ -1,6 +1,13 @@
 // Read-only lookups over the ~30k stops list. A linear scan is fast enough at this size.
-export function createStopsIndex(stops) {
-  const byCodeMap = new Map(stops.map((s) => [String(s.code), s]));
+// The feed has stops with no city and repeated codes, so both are normalised here:
+// a missing city becomes '' and the first stop wins for a repeated code.
+export function createStopsIndex(rawStops) {
+  const byCodeMap = new Map();
+  for (const s of rawStops) {
+    const key = String(s.code);
+    if (!byCodeMap.has(key)) byCodeMap.set(key, { ...s, name: s.name ?? '', city: s.city ?? '' });
+  }
+  const stops = [...byCodeMap.values()];
 
   function inBbox({ south, west, north, east }, limit = 400) {
     const out = [];

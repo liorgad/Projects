@@ -26,7 +26,7 @@ export function createStride({ fetch = globalThis.fetch } = {}) {
     const stops = [];
     for (let offset = 0; ; offset += PAGE) {
       const page = await get('/gtfs_stops/list', { date_from: date, date_to: date, limit: PAGE, offset });
-      for (const s of page) stops.push({ id: s.id, code: s.code, name: s.name, city: s.city, lat: s.lat, lon: s.lon });
+      for (const s of page) stops.push({ id: s.id, code: s.code, name: s.name, city: s.city ?? '', lat: s.lat, lon: s.lon });
       if (page.length < PAGE) return stops;
     }
   }
@@ -68,7 +68,7 @@ export function createStride({ fetch = globalThis.fetch } = {}) {
       arrival_time_from: fromIso, arrival_time_to: toIso, order_by: 'arrival_time asc', limit: 200,
     });
     return {
-      available: rows.length > 0,
+      available: true, // Stride answered; an empty list means no trips in the window
       rows: rows.map((r) => ({
         tripId: r.gtfs_ride__journey_ref,
         line: r.gtfs_route__route_short_name,

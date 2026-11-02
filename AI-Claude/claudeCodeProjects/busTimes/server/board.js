@@ -10,7 +10,7 @@ const minutesUntil = (iso, now) => Math.max(0, Math.round((new Date(iso) - now) 
 const SAME_TRIP_WINDOW_MS = 10 * 60 * 1000;
 
 export function isSameTrip(liveVisit, scheduledRow) {
-  if (liveVisit.tripId === scheduledRow.tripId) return true;
+  if (liveVisit.tripId && liveVisit.tripId === scheduledRow.tripId) return true;
   if (liveVisit.line !== scheduledRow.line) return false;
   return Math.abs(new Date(liveVisit.etaIso) - new Date(scheduledRow.timeIso)) <= SAME_TRIP_WINDOW_MS;
 }

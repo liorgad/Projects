@@ -121,7 +121,8 @@ describe('GET /api/stops/:code/board', () => {
     expect(r.status).toBe(200);
     expect(r.body.liveAvailable).toBe(true);
     expect(r.body.live).toEqual([]);
-    expect(r.body.scheduleAvailable).toBe(false);
+    expect(r.body.scheduleAvailable).toBe(true); // Stride answered with no trips: not "unavailable"
+    expect(r.body.scheduled).toEqual([]);
   });
 
   it('unknown stop code that curlbus also rejects → 404 stop_not_found', async () => {

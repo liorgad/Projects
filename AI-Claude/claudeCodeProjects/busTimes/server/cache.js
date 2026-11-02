@@ -12,16 +12,21 @@ export function createCache({ now = Date.now, maxEntries = 2000 } = {}) {
     while (entries.size > maxEntries) entries.delete(entries.keys().next().value); // oldest first
   }
 
-  function get(key, ttlMs, loader) {
+  // failTtlMs: how long a *rejected* load is remembered. Without it a failure is dropped
+  // at once; with it, a dead upstream is not retried by every phone's 20-second poll.
+  function get(key, ttlMs, loader, { failTtlMs = 0 } = {}) {
     const hit = entries.get(key);
     if (hit && hit.expires > now()) return hit.promise;
 
     const promise = Promise.resolve().then(loader);
     entries.delete(key); // re-insert so this key counts as the newest
-    entries.set(key, { expires: now() + ttlMs, promise });
+    const entry = { expires: now() + ttlMs, promise };
+    entries.set(key, entry);
     makeRoom();
     promise.catch(() => {
-      if (entries.get(key)?.promise === promise) entries.delete(key);
+      if (entries.get(key) !== entry) return;
+      if (failTtlMs > 0) entry.expires = now() + failTtlMs;
+      else entries.delete(key);
     });
     return promise;
   }

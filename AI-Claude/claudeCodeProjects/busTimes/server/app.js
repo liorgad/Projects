@@ -10,6 +10,7 @@ import { basicAuth } from './auth.js';
 const SECOND = 1000;
 const HOUR = 3600 * SECOND;
 const LIVE_TTL = 15 * SECOND;
+const FAIL_TTL = 30 * SECOND; // a failing upstream is not retried more often than this
 const SCHEDULE_TTL = 60 * SECOND;
 const SCHEDULE_WINDOW_MS = HOUR;
 const dayOffset = (now, days) => new Date(now.getTime() - days * 24 * HOUR).toISOString().slice(0, 10);
@@ -65,9 +66,9 @@ export function createApp({ fetch = globalThis.fetch, now = () => new Date(), st
     const at = now();
 
     const [liveResult, scheduleResult] = await Promise.allSettled([
-      cache.get(`live:${code}`, LIVE_TTL, () => fetchStopVisits(code, { fetch })),
+      cache.get(`live:${code}`, LIVE_TTL, () => fetchStopVisits(code, { fetch }), { failTtlMs: FAIL_TTL }),
       cache.get(`schedule:${code}`, SCHEDULE_TTL, () =>
-        stride.scheduledArrivals(code, at.toISOString(), new Date(at.getTime() + SCHEDULE_WINDOW_MS).toISOString())),
+        stride.scheduledArrivals(code, at.toISOString(), new Date(at.getTime() + SCHEDULE_WINDOW_MS).toISOString()), { failTtlMs: FAIL_TTL }),
     ]);
 
     const indexed = index.byCode(code);
@@ -79,7 +80,7 @@ export function createApp({ fetch = globalThis.fetch, now = () => new Date(), st
 
     let vehicles = [];
     if (!liveOk && stop.lat !== null) {
-      vehicles = await cache.get(`vehicles:${code}`, SCHEDULE_TTL, () => stride.recentVehicles(stop, at)).catch(() => []);
+      vehicles = await cache.get(`vehicles:${code}`, SCHEDULE_TTL, () => stride.recentVehicles(stop, at), { failTtlMs: FAIL_TTL }).catch(() => []);
     }
 
     res.json(buildBoard({

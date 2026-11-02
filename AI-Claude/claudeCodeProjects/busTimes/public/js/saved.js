@@ -3,10 +3,14 @@
 const KEY = 'busTimes.saved';
 const empty = () => ({ version: 1, stops: [] });
 
+// Anything that would make rendering or map focus throw is dropped on load.
+const wellFormed = (s) => s && typeof s === 'object' && typeof s.name === 'string' && s.stopCode != null
+  && Number.isFinite(s.lat) && Number.isFinite(s.lon) && Array.isArray(s.lines);
+
 export function loadSaved(storage) {
   try {
     const data = JSON.parse(storage.getItem(KEY));
-    if (data && data.version === 1 && Array.isArray(data.stops)) return data;
+    if (data && data.version === 1 && Array.isArray(data.stops)) return { version: 1, stops: data.stops.filter(wellFormed) };
   } catch { /* fall through to empty */ }
   return empty();
 }

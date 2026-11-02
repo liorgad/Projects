@@ -76,10 +76,10 @@ describe('stride', () => {
     expect(await createStride({ fetch: f }).routeStops(7020, ['2026-11-02'])).toEqual([]);
   });
 
-  it('scheduledArrivals reports available:false when Stride has nothing', async () => {
+  it('scheduledArrivals with no rows is available:true (Stride answered)', async () => {
     const f = fakeFetch([['gtfs_ride_stops/list', []]]);
     const r = await createStride({ fetch: f }).scheduledArrivals(4237, '2026-11-02T18:00:00Z', '2026-11-02T19:00:00Z');
-    expect(r).toEqual({ available: false, rows: [] });
+    expect(r).toEqual({ available: true, rows: [] });
   });
 
   it('scheduledArrivals maps rows and filters by stop code and window', async () => {
