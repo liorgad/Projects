@@ -72,6 +72,12 @@ describe('GET /api/routes', () => {
     expect(r.status).toBe(200);
     expect(r.body.routes[0]).toMatchObject({ lineRef: 7020, line: '480' });
   });
+  it('rejects a non-numeric or oversized lineRef with 400', async () => {
+    const { app } = makeApp();
+    for (const bad of ['abc', '-1', '1234567890123']) {
+      expect((await request(app).get('/api/routes/' + bad + '/stops')).status).toBe(400);
+    }
+  });
   it('rejects a missing line with 400', async () => {
     const { app } = makeApp();
     expect((await request(app).get('/api/routes')).status).toBe(400);

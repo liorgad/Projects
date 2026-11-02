@@ -48,8 +48,8 @@ export function createApp({ fetch = globalThis.fetch, now = () => new Date(), st
   });
 
   app.get('/api/routes/:lineRef/stops', async (req, res) => {
+    if (!/^\d{1,9}$/.test(req.params.lineRef)) return res.status(400).json({ error: 'bad_line_ref' });
     const lineRef = Number(req.params.lineRef);
-    if (!Number.isInteger(lineRef)) return res.status(400).json({ error: 'bad_line_ref' });
     try {
       const dates = [dayOffset(now(), 0), dayOffset(now(), 1)];
       const routeStops = await cache.get(`route-stops:${lineRef}:${dates[0]}`, 24 * HOUR, () => stride.routeStops(lineRef, dates));
