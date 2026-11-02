@@ -67,11 +67,15 @@ export function createMap(el, { onStopClick, onHint }) {
     showBuses(vehicles, { stale = false, pickedRef = null } = {}) {
       busesLayer.clearLayers();
       for (const v of vehicles) {
-        const cls = `bus-icon${stale ? ' stale' : ''}${v.vehicleRef === pickedRef ? ' picked' : ''}`;
-        L.marker([v.lat, v.lon], {
+        // A position older than 2 minutes must not look fresh, live feed or not.
+        const ageSec = Math.max(0, Math.round((Date.now() - new Date(v.seenIso)) / 1000));
+        const old = stale || ageSec > 120;
+        const cls = `bus-icon${old ? ' stale' : ''}${v.vehicleRef === pickedRef ? ' picked' : ''}`;
+        const marker = L.marker([v.lat, v.lon], {
           icon: L.divIcon({ className: '', html: `<div class="${cls}">${escapeHtml(v.line ?? '🚌')}</div>`, iconSize: [30, 30] }),
           keyboard: false,
         }).addTo(busesLayer);
+        if (old) marker.bindTooltip(tip(`נראה לפני ${Math.max(1, Math.round(ageSec / 60))} דק׳`), { direction: 'top' });
       }
     },
 

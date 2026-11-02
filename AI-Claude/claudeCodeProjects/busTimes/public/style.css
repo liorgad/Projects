@@ -102,4 +102,5 @@ button { cursor: pointer; }
 }
 .bus-icon.stale { background: var(--muted); }
 .bus-icon.picked { outline: 3px solid var(--live); }
+.board.stale { opacity: .4; }
 .leaflet-container { font-family: inherit; }

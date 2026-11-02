@@ -42,6 +42,9 @@ export function renderBoard(container, board, { mine, onPickBus }) {
     for (const v of mineFirst(board.live, mine)) container.append(liveRow(v, mine, onPickBus));
   }
 
+  if (board.scheduleAvailable && !board.scheduled.length) {
+    container.append(el('div', { className: 'empty', textContent: 'אין נסיעות מתוכננות בשעה הקרובה' }));
+  }
   if (board.scheduled.length) {
     container.append(el('h3', { textContent: 'לפי לו"ז — עוד לא יצא' }));
     for (const r of mineFirst(board.scheduled, mine)) container.append(scheduledRow(r, mine));
@@ -51,7 +54,8 @@ export function renderBoard(container, board, { mine, onPickBus }) {
 export function noticeText(board) {
   const parts = [];
   if (!board.liveAvailable) parts.push('אין כרגע נתון חי — זמנים לפי לו"ז בלבד.');
-  if (!board.scheduleAvailable) parts.push('הלו"ז של היום עדיין לא זמין.');
+  if (!board.scheduleAvailable) parts.push('לא הצלחנו לטעון את הלו"ז.');
+  if (!board.liveAvailable && board.vehicles.length) parts.push('האוטובוסים האפורים במפה הם מיקומים ישנים של קווים באזור, לא בהכרח לתחנה הזו.');
   return parts.join(' ');
 }
 

@@ -16,9 +16,17 @@ const saveForm = $('save-form');
 let current = null; // { code, board, pickedRef, ticket }
 let pollTimer = null;
 
+// The location message outranks the zoom hint, which fires on every map move and would erase it.
+let locationMsg = '';
+function showHint(text) {
+  const shown = locationMsg || text;
+  hint.hidden = !shown;
+  hint.textContent = shown;
+}
+
 const mapApi = createMap($('map'), {
   onStopClick: (code) => openStop(code),
-  onHint: (text) => { hint.hidden = !text; hint.textContent = text; },
+  onHint: showHint,
 });
 
 function showNotice(text) { notice.hidden = !text; notice.textContent = text; }
@@ -30,7 +38,8 @@ function draw() {
     onPickBus: (ref) => { current.pickedRef = ref; draw(); const v = board.vehicles.find((b) => b.vehicleRef === ref); if (v) mapApi.map.panTo([v.lat, v.lon]); },
   });
   mapApi.showBuses(board.vehicles, { stale: !board.liveAvailable, pickedRef });
-  showNotice(noticeText(board));
+  showNotice([noticeText(board), current.refreshFailed ? 'לא הצלחנו לרענן — מוצג המידע האחרון.' : ''].filter(Boolean).join(' '));
+  $('board').classList.remove('stale');
   $('stop-name').textContent = board.stop.name;
   $('stop-code').textContent = `תחנה ${board.stop.code}`;
   $('save-btn').textContent = savedEntry() ? '★ שמור' : '☆ שמור';
@@ -47,16 +56,18 @@ async function refresh() {
     const board = await getBoard(code);
     if (!current || current.code !== code || ticket !== current.ticket) return; // user moved on
     current.board = board;
+    current.refreshFailed = false;
+    current.receivedAt = Date.now();
     draw();
     if (current.firstLoad) {
       current.firstLoad = false;
       mapApi.markSelected(board.stop);
-      mapApi.fitTo([[board.stop.lat, board.stop.lon], ...board.vehicles.map((v) => [v.lat, v.lon])]);
+      mapApi.fitTo([[board.stop.lat, board.stop.lon], ...(board.liveAvailable ? board.vehicles.map((v) => [v.lat, v.lon]) : [])]);
     }
   } catch (err) {
-    if (!current || current.code !== code) return;
+    if (!current || current.code !== code || ticket !== current.ticket) return; // an older request must not warn over newer data
     if (err.code === 'stop_not_found') { $('board').replaceChildren(); showNotice('לא מצאנו תחנה עם הקוד הזה.'); return; }
-    showNotice(current.board ? 'לא הצלחנו לרענן — מוצג המידע האחרון.' : 'לא הצלחנו לטעון את זמני ההגעה. נסו שוב בעוד רגע.');
+    if (current.board) { current.refreshFailed = true; draw(); } else showNotice('לא הצלחנו לטעון את זמני ההגעה. נסו שוב בעוד רגע.');
   }
 }
 
@@ -82,7 +93,15 @@ function closeStop() {
   mapApi.showBuses([]);
 }
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+const STALE_AFTER_MS = 45000;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !current) return;
+  if (current.board && Date.now() - current.receivedAt > STALE_AFTER_MS) {
+    $('board').classList.add('stale');
+    $('updated').textContent = 'מעדכן…';
+  }
+  refresh();
+});
 $('close-btn').addEventListener('click', closeStop);
 
 // ---- saved stops ----
@@ -156,14 +175,16 @@ initSearch({
 
 // ---- start ----
 $('locate').addEventListener('click', () => mapApi.locate().then((ok) => {
-  if (!ok) { hint.hidden = false; hint.textContent = 'לא הצלחנו לאתר מיקום (ייתכן שצריך לאשר מיקום או לגלוש בכתובת מאובטחת)'; }
+  locationMsg = ok ? '' : 'לא הצלחנו לאתר מיקום (ייתכן שצריך לאשר מיקום או לגלוש בכתובת מאובטחת)';
+  showHint('');
 }));
 
 renderSaved();
 mapApi.locate().then((ok) => {
   if (ok) return;
   const last = loadSaved(storage).stops.at(-1);
+  locationMsg = last ? 'המיקום לא זמין — מוצגת התחנה השמורה האחרונה' : 'לא הצלחנו לאתר מיקום — המפה במרכז הארץ';
   if (last) mapApi.focus(last.lat, last.lon, 16);
-  else { hint.hidden = false; hint.textContent = 'לא הצלחנו לאתר מיקום — המפה במרכז הארץ'; }
+  showHint('');
   mapApi.refreshStops();
 });
