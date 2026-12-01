@@ -1,0 +1,18 @@
+﻿
+# added for GitHub upload
+node_modules/
+.venv/
+venv/
+__pycache__/
+.next/
+.claude/worktrees/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+[Bb]in/
+[Oo]bj/
+.vs/
+packages/

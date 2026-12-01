@@ -9,3 +9,17 @@ dist/
 dist_installer/
 installer/vendor/
 pyinstaller_build/
+
+# added for GitHub upload
+node_modules/
+.next/
+.claude/worktrees/
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+[Bb]in/
+[Oo]bj/
+.vs/
+packages/

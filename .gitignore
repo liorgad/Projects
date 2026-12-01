@@ -93,3 +93,63 @@ temp/
 
 # Git worktrees (superpowers)
 .worktrees/
+
+# Project-specific files
+RealEstate.realtyexplorers
+
+# Independent nested repos (each has its own .git; do not record as gitlinks)
+/AI-Claude/AI/system-prompts-and-models-of-ai-tools/
+/AI-Claude/claudeCodeProjects/backgammonTournement-split/
+/AI-Claude/claudeCodeProjects/backgammonTournement/
+/AI-Claude/claudeCodeProjects/busTimes/
+/AI-Claude/claudeCodeProjects/folderMapper/
+/AI-Claude/claudeCodeProjects/mcp/
+/Algorithms-Practice/PyDev/
+/Algorithms-Practice/benyaminC#/
+/Algorithms-Practice/benyaminPy/
+/Algorithms-Practice/leetCode/
+/Algorithms-Practice/wordel/
+/Archive-OldOrEmpty/final-project-bookmeup/
+/Archive-OldOrEmpty/java/
+/Archive-OldOrEmpty/mce/
+/Archive-OldOrEmpty/template-industrius/
+/Archive-OldOrEmpty/visual_studio_2015/
+/Media-Photo-Video/http-video-stream/
+/Media-Photo-Video/my-youtube-dl/
+/Media-Photo-Video/nodeCam/
+/Media-Photo-Video/phonePicturesBackup/
+/Media-Photo-Video/photoVidSync/
+/Media-Photo-Video/picturesClassifier/
+/Media-Photo-Video/youtubeDL/
+/Misc-Small-Apps/app1/
+/Misc-Small-Apps/app2/
+/Misc-Small-Apps/my-app/
+/Node-Express-Learning/Passport Authentication/
+/Node-Express-Learning/SynMgr/
+/Node-Express-Learning/learnexpress/
+/Node-Express-Learning/meanauthapp/
+/Node-Express-Learning/mongo-proj/
+/Node-Express-Learning/node-mdb-reader/
+/Node-Express-Learning/node-mongoose-test/
+/ShiftManager/shift-manager/
+/ShiftManager/shift-manager_1.0/
+/Synagogue/heichalMgr/
+/Synagogue/jointSinagogueTimes/
+/Synagogue/sinagogueTimes/
+/Synagogue/ברכת המזון/
+/Travel-Checkin/Checkin/
+/Travel-Checkin/abgTravel/
+/Travel-Checkin/checkintravel-master/
+/Travel-Checkin/checkintravel/
+/Travel-Checkin/checkintravel_heroku/
+/Travel-Checkin/cit-test/
+/Travel-Checkin/places/
+/Travel-Checkin/servertest/
+/bagofwords/
+/michal/
+
+# Generated / local tooling output
+graphify-out/
+.remember/
+folder_map_*.md
+**/.claude/worktrees/

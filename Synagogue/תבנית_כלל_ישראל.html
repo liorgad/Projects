@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>בית הכנסת כלל ישראל - זמני שבת</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Heebo', sans-serif;
+    background: #eef1ea;
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+  }
+
+  .poster {
+    width: 920px;
+    background: #fdfcf8;
+    border: 1px solid #d8d3c2;
+    overflow: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ===== GREETING BAR ===== */
+  .greeting {
+    background: #f4e9c9;
+    text-align: center;
+    padding: 18px 20px 14px;
+    border-bottom: 3px solid #143b4d;
+  }
+
+  .greeting h2 {
+    margin: 0;
+    font-family: 'Heebo', sans-serif;
+    font-size: 30px;
+    color: #143b4d;
+    font-weight: 700;
+  }
+
+  .parasha-line {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #3d4d3f;
+  }
+
+  .fill {
+    display: inline-block;
+    min-width: 160px;
+    border-bottom: 1.5px dashed #8a8368;
+    color: #8a8368;
+    padding: 0 4px;
+  }
+
+  /* ===== BODY LAYOUT ===== */
+  .content {
+    display: flex;
+    gap: 0;
+  }
+
+  .left-col {
+    width: 38%;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fbf8ee;
+    border-left: 1px solid #e2dcc7;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2dcc7;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #143b4d;
+    margin: 0 0 8px;
+  }
+
+  .card-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1e6b6f;
+    color: #f4e9c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    font-size: 13.5px;
+    color: #444;
+    line-height: 1.9;
+    min-height: 20px;
+  }
+
+  .right-col {
+    width: 62%;
+    padding: 22px 24px;
+  }
+
+  .day-label {
+    background: #143b4d;
+    color: #f4e9c9;
+    text-align: center;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 0 0 8px;
+  }
+
+  table.times {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+
+  table.times td {
+    padding: 9px 10px;
+    font-size: 14.5px;
+    border-bottom: 1px solid #eee2c8;
+  }
+
+  .time-cell {
+    width: 90px;
+    font-weight: 700;
+    color: #1e6b6f;
+    text-align: center;
+    border-left: 1px solid #eee2c8;
+  }
+
+  .event-cell {
+    color: #222;
+    text-align: right;
+    padding-right: 14px;
+  }
+
+  .note {
+    font-size: 11.5px;
+    color: #b3592c;
+    margin-right: 6px;
+  }
+
+  .empty-time {
+    color: #c9c2a7;
+    font-weight: 400;
+  }
+
+  /* ===== SHIURIM STRIP ===== */
+  .shiurim {
+    background: #143b4d;
+    padding: 18px 24px;
+  }
+
+  .shiurim-title {
+    color: #f4e9c9;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 12px;
+  }
+
+  .shiurim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .shiur-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(244,233,201,0.25);
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .shiur-name {
+    color: #f4e9c9;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 18px;
+  }
+
+  .shiur-time {
+    color: #cfe3d8;
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #9a9478;
+    padding: 10px;
+    background: #fbf8ee;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="header">
+    <img src="438173594_434676815949961_4965496251307126522_n.png" alt="בית הכנסת כלל ישראל">
+  </div>
+
+  <div class="greeting">
+    <h2>שבת שלום ומבורך!</h2>
+    <p class="parasha-line">פרשת <span class="fill"></span> | הפטרת <span class="fill"></span></p>
+  </div>
+
+  <div class="content">
+    <div class="left-col">
+
+      <div class="card">
+        <p class="card-title"><span class="card-icon">👑</span> פרנס השבוע</p>
+        <div class="card-body">
+          <div class="fill" style="display:block; width:100%; margin-bottom:6px;">&nbsp;</div>
+          <div class="fill" style="display:block; width:100%;">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title"><span class="card-icon">📖</span> להצלחת</p>
+        <div class="card-body">
+          <div class="fill" style="display:block; width:100%;">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title"><span class="card-icon">❤️</span> רפואה שלמה</p>
+        <div class="card-body">
+          <div class="fill" style="display:block; width:100%; margin-bottom:6px;">&nbsp;</div>
+          <div class="fill" style="display:block; width:100%; margin-bottom:6px;">&nbsp;</div>
+          <div class="fill" style="display:block; width:100%;">&nbsp;</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="right-col">
+
+      <p class="day-label">יום שישי ערב שבת</p>
+      <table class="times">
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">מנחה גדולה</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שיר השירים <span class="note">פלג</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">מנחה <span class="note">פלג</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">קבלת שבת וערבית <span class="note">פלג</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שיר השירים מנין מרכזי</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">מנחה</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">עונג שבת</td></tr>
+      </table>
+
+      <p class="day-label">יום שבת</p>
+      <table class="times">
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שחרית נץ <span class="note">עמידה __:__</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שחרית באוהל <span class="note">הודו</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שחרית <span class="note">הודו</span></td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">מנחה גדולה</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שיעור עם הרב</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">תפילת מנחה</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">שיעור</td></tr>
+        <tr><td class="time-cell empty-time">__:__</td><td class="event-cell">ערבית מוצאי שבת</td></tr>
+      </table>
+
+    </div>
+  </div>
+
+  <div class="shiurim">
+    <p class="shiurim-title">שיעורים בשבת</p>
+    <div class="shiurim-grid">
+      <div class="shiur-card">
+        <div class="shiur-name">&nbsp;</div>
+        <div class="shiur-time">__:__</div>
+      </div>
+      <div class="shiur-card">
+        <div class="shiur-name">&nbsp;</div>
+        <div class="shiur-time">__:__</div>
+      </div>
+      <div class="shiur-card">
+        <div class="shiur-name">&nbsp;</div>
+        <div class="shiur-time">__:__</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">קהילת בית הכנסת כלל ישראל | צה"ל ועם ישראל להצלחת</p>
+
+</div>
+</body>
+</html>
